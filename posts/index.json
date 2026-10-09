@@ -1,0 +1,23 @@
+{
+  "posts": [
+    {
+      "slug": "hello-xeit",
+      "title": "你好，Xeit —— 这个站是怎么来的",
+      "date": "2026-10-09",
+      "tags": ["建站", "随笔"],
+      "pinned": true
+    },
+    {
+      "slug": "markdown-guide",
+      "title": "Markdown 语法速查（顺便测试渲染器）",
+      "date": "2026-10-08",
+      "tags": ["教程", "Markdown"]
+    },
+    {
+      "slug": "why-tinker",
+      "title": "关于折腾这件事",
+      "date": "2026-10-05",
+      "tags": ["随笔"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · 迷路了 - Xeit</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b14; --cyan:#22d3ee; --purple:#a855f7; --pink:#ff7eb6;
+    --text:#e6edf7; --muted:#8296b3;
+    --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;display:grid;place-items:center;
+    font:16px/1.8 'Noto Sans SC',system-ui,sans-serif;color:var(--text);
+    background:
+      radial-gradient(900px 600px at 50% 0%, #0d1a30 0%, transparent 62%),
+      var(--bg);
+    text-align:center;padding:24px;overflow:hidden;
+  }
+  .grid-bg{
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      linear-gradient(rgba(120,160,220,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,160,220,.055) 1px,transparent 1px);
+    background-size:52px 52px;
+    mask-image:radial-gradient(ellipse 100% 70% at 50% 0%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 100% 70% at 50% 0%,#000 30%,transparent 78%);
+  }
+  .code{
+    font:700 clamp(80px,20vw,170px)/1 var(--mono);
+    background:linear-gradient(180deg,#fff 15%,var(--cyan) 125%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:-4px;
+  }
+  h1{font-size:clamp(20px,3.6vw,30px);margin:10px 0 12px}
+  p{color:var(--muted);margin-bottom:8px}
+  .cute{color:var(--pink);font-size:14.5px}
+  .back{
+    display:inline-flex;align-items:center;gap:9px;margin-top:30px;
+    padding:13px 30px;border-radius:100px;font-weight:500;
+    color:#04121a;background:linear-gradient(135deg,var(--cyan),#38bdf8);
+    box-shadow:0 6px 26px rgba(34,211,238,.34);
+    text-decoration:none;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+  }
+  .back:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 36px rgba(34,211,238,.55)}
+</style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <main>
+    <div class="code">404</div>
+    <h1>这里什么都没有 (・_・;)</h1>
+    <p>你要找的页面可能被移动了，或者从来没存在过。</p>
+    <p class="cute">别慌，星星还在这里 ✦</p>
+    <a class="back" href="./">← 回到首页</a>
+  </main>
+</body>
+</html>

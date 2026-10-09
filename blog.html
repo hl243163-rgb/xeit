@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博客 · Xeit</title>
+<meta name="description" content="Xeit 的文章列表 —— 小宇的后宫">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- 提前定主题，避免刷新时闪屏 -->
+<script>(function(){try{var t=localStorage.getItem('xeit-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
+</div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<header class="navbar" id="navbar">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">X</span>
+      <span class="brand-text">Xeit</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">首页</a>
+      <a href="index.html#about">关于</a>
+      <a href="index.html#skills">技能</a>
+      <a href="index.html#works">足迹</a>
+      <a href="blog.html" class="active">博客</a>
+      <a href="index.html#friends">友链</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="切换主题">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+        </svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/>
+        </svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="page-kicker mono">// BLOG</p>
+      <h1 class="page-h1">折腾记录</h1>
+      <p class="page-desc">一些想法、踩坑和没什么用的东西。文章用 Markdown 写，存在 <code>posts/</code> 目录里。</p>
+    </div>
+  </section>
+
+  <section class="sec sec-tight">
+    <div class="wrap">
+      <div id="postList" class="post-list">
+        <p class="empty">正在加载…</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="fbrand">
+        <span class="brand-mark">X</span>
+        <div><b>Xeit</b><i class="mono muted">小宇的后宫</i></div>
+      </div>
+      <div class="flinks">
+        <a href="index.html">首页</a>
+        <a href="index.html#about">关于</a>
+        <a href="blog.html">博客</a>
+        <a href="index.html#friends">友链</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="visit-stats" id="visitStats" hidden>
+        <span>总访问 <b id="busuanzi_value_site_pv">--</b> 次</span>
+        <span>访客 <b id="busuanzi_value_site_uv">--</b> 人</span>
+      </div>
+      <p>© <span id="year">2026</span> Xeit · 小宇的后宫　|　Powered by <b>GitHub Pages</b></p>
+      <p class="cute mono">Made with 💙 and too much caffeine</p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script src="js/markdown.js"></script>
+<script src="js/blog.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+<script src="js/stats.js"></script>
+</body>
+</html>
