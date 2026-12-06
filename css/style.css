@@ -728,3 +728,22 @@ body.has-cursor .cursor-glow{opacity:1}
 .post-item{opacity:1}
 .post-item.reveal{opacity:0}
 .post-item.reveal.visible{opacity:1}
+
+/* ── 博客标签筛选 ─────────────────────────────────────── */
+.tag-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.tag-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+  font:500 13px var(--font-sans);
+  color:var(--muted);background:var(--surface);
+  border:1px solid var(--line);transition:all .22s var(--ease);
+}
+.tag-btn em{font:500 11px var(--font-mono);font-style:normal;opacity:.7}
+.tag-btn:hover{color:var(--text);border-color:var(--line-2);transform:translateY(-1px)}
+.tag-btn.active{
+  color:#04070d;background:linear-gradient(120deg,var(--cyan),var(--sky));
+  border-color:transparent;box-shadow:0 6px 20px rgba(56,189,248,.28);
+}
+.tag-btn.active em{opacity:.85;color:inherit}
+.post-item.hidden{display:none}
+.filter-empty{margin-top:8px}

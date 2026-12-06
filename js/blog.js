@@ -50,7 +50,8 @@
         if (!posts.length) { listEl.innerHTML = '<p class="empty">还没有文章。</p>'; return; }
 
         listEl.innerHTML = posts.map(p => `
-          <a class="post-item reveal" href="post.html?p=${encodeURIComponent(p.slug)}">
+          <a class="post-item reveal" href="post.html?p=${encodeURIComponent(p.slug)}"
+             data-tags="${esc((p.tags || []).join('|'))}">
             <div class="post-meta">
               <time>${esc(fmt(p.date))}</time>
               ${p.pinned ? '<span class="chip">置顶</span>' : ''}
@@ -59,6 +60,35 @@
             <p class="post-excerpt" data-slug="${esc(p.slug)}"></p>
             <div class="post-tags">${(p.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>
           </a>`).join('');
+
+        /* 标签筛选 */
+        const filterEl = document.getElementById('tagFilter');
+        const counts = new Map();
+        posts.forEach(p => (p.tags || []).forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+        if (filterEl && counts.size) {
+          const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+          filterEl.hidden = false;
+          filterEl.innerHTML = `<button class="tag-btn active" data-tag="*">全部 <em>${posts.length}</em></button>` +
+            tags.map(([t, n]) => `<button class="tag-btn" data-tag="${esc(t)}">${esc(t)} <em>${n}</em></button>`).join('');
+          filterEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.tag-btn');
+            if (!btn) return;
+            const tag = btn.dataset.tag;
+            filterEl.querySelectorAll('.tag-btn').forEach(b => b.classList.toggle('active', b === btn));
+            listEl.querySelectorAll('.post-item').forEach(el => {
+              const ok = tag === '*' || (el.dataset.tags || '').split('|').includes(tag);
+              el.classList.toggle('hidden', !ok);
+            });
+            const visible = listEl.querySelectorAll('.post-item:not(.hidden)').length;
+            const empty = listEl.querySelector('.filter-empty');
+            if (!visible && !empty) {
+              const p = document.createElement('p');
+              p.className = 'empty filter-empty';
+              p.textContent = '这个标签下暂时没有文章。';
+              listEl.appendChild(p);
+            } else if (visible && empty) empty.remove();
+          });
+        }
 
         // 异步补摘要（按需拉取正文，失败就留空，不影响列表）
         posts.forEach(async (p) => {
@@ -100,6 +130,14 @@
         const meta = posts.find(p => p.slug === slug) || {};
 
         document.title = `${meta.title || slug} · Xeit`;
+        const desc = window.MiniMarkdown.excerpt(md).slice(0, 120);
+        const setMeta = (sel, attr, val) => {
+          const el = document.querySelector(sel);
+          if (el) el.setAttribute(attr, val);
+        };
+        setMeta('meta[name="description"]', 'content', `${meta.title || slug} · ${desc}`);
+        setMeta('meta[property="og:title"]', 'content', `${meta.title || slug} · Xeit`);
+        setMeta('meta[property="og:description"]', 'content', desc);
         postEl.innerHTML = `
           <header class="post-head">
             <h1>${esc(meta.title || slug)}</h1>
