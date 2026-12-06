@@ -54,8 +54,9 @@ xeit/
 ├── 启动预览.cmd             双击起本地服务（Windows）
 ├── 启动预览-局域网.cmd       手机 / 平板同网段访问
 │
+├── feed.xml                RSS 订阅
+├── img/og.png              分享卡片（1200×630）
 ├── .nojekyll               让 GitHub Pages 跳过 Jekyll
-├── .github/workflows/pages.yml   推送即自动部署到 GitHub Pages
 └── LICENSE                 MIT
 ```
 
@@ -123,19 +124,21 @@ python -m http.server 8080
 
 ## 四、部署
 
-### 自动部署（推荐）
+### GitHub Pages（已在用）
 
-仓库已内置 `.github/workflows/pages.yml`：推送到 `main` 自动部署到 GitHub Pages。
+仓库根目录就是站点根目录，Pages 配置为 **分支模式**：`main` 分支根目录，推送即自动发布。
 
-首次启用：**Settings → Pages → Build and deployment → Source 选 GitHub Actions**。
+```
+Settings → Pages → Build and deployment
+  Source: Deploy from a branch
+  Branch: main  /  (root)
+```
 
 部署完成后访问 `https://<用户名>.github.io/xeit/`。
 
-### 手动
+### 其它静态托管
 
-仓库根目录就是站点根目录，把整个目录丢到任何静态托管（Pages / Netlify / Vercel / 自己的 Nginx）即可。
-
----
+仓库根目录直接丢给 Netlify / Vercel / Cloudflare Pages / Nginx 都能跑，不需要构建步骤。
 
 ## 五、自定义
 
